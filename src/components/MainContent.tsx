@@ -1,96 +1,89 @@
-import React from 'react';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import {
+  faArrowDown, faArrowUpRightFromSquare, faCode, faLayerGroup,
+  faCloud, faArrowsSpin,
+} from '@fortawesome/free-solid-svg-icons';
 import './MainContent.css';
 
-const MainContent: React.FC = () => {
-  return (
-    <main
-      className='main-content'
-      style={{
-        backgroundImage: 'url(/pexels-pixabay-53594.jpg)',
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-      }}
-    >
-      <div className='content-wrapper'>
-        <section className='intro-section'>
-          <h2>Introduction</h2>
-          <p>
-            Hello! I'm David, a software engineer with a passion for web
-            development, technology, and continuous learning.
-          </p>
-        </section>
-        <section className='skills-section'>
-          <h2>Skills</h2>
-          <div className='skills-grid'>
-            <div className='skill-category'>
-              <h3>Web Development</h3>
-              <div className='skill-card'>
-                <h4>JavaScript</h4>
-              </div>
-              <div className='skill-card'>
-                <h4>TypeScript</h4>
-              </div>
-              <div className='skill-card'>
-                <h4>React.js</h4>
-              </div>
-              <div className='skill-card'>
-                <h4>Node.js</h4>
-              </div>
-            </div>
-            <div className='skill-category'>
-              <h3>Backend Development</h3>
-              <div className='skill-card'>
-                <h4>Spring Boot Framework</h4>
-              </div>
-              <div className='skill-card'>
-                <h4>Java 8</h4>
-              </div>
-              <div className='skill-card'>
-                <h4>Java 11</h4>
-              </div>
-              <div className='skill-card'>
-                <h4>Java 21</h4>
-              </div>
-              <div className='skill-card'>
-                <h4>JUnit 5</h4>
-              </div>
-            </div>
-            <div className='skill-category'>
-              <h3>DevOps Development</h3>
-              <div className='skill-card'>
-                <h4>Kubernetes</h4>
-              </div>
-              <div className='skill-card'>
-                <h4>Docker</h4>
-              </div>
-              <div className='skill-card'>
-                <h4>CI/CD</h4>
-              </div>
-            </div>
-            <div className='skill-category'>
-              <h3>Agile Development</h3>
-              <div className='skill-card'>
-                <h4>Scrum</h4>
-              </div>
-              <div className='skill-card'>
-                <h4>Kanban</h4>
-              </div>
-              <div className='skill-card'>
-                <h4>XP (Extreme Programming)</h4>
-              </div>
-            </div>
-          </div>
-        </section>
-        <section className='projects-section'>
-          <h2>Projects</h2>
-          <p>
-            Check out some of my work on{' '}
-            <a href='https://github.com/iguannago'>GitHub</a>.
-          </p>
-        </section>
+const skills = [
+  {
+    title: 'Backend engineering',
+    icon: faLayerGroup,
+    items: [
+      'Java 8 / 11 / 21 / 25', 'Spring Boot', 'Python', 'OAuth 2.0',
+      'Kafka', 'PostgreSQL', 'MySQL', 'MongoDB', 'Neo4j', 'Redis',
+      'JUnit 5', 'Performance testing',
+    ],
+  },
+  {
+    title: 'Cloud & DevOps',
+    icon: faCloud,
+    items: [
+      'AWS', 'Microsoft Azure', 'Google Cloud', 'Docker', 'Kubernetes',
+      'Terraform', 'Ansible', 'CI/CD', 'Maven', 'Gradle',
+    ],
+  },
+  { title: 'Web development', icon: faCode, items: ['JavaScript', 'TypeScript', 'React', 'Node.js', 'HTML', 'CSS'] },
+  { title: 'Agile practices', icon: faArrowsSpin, items: ['Scrum', 'Kanban', 'Extreme Programming'] },
+];
+
+const github = 'https://github.com/iguannago';
+const projects = [
+  { name: 'Shopping cart', repo: 'shopping-cart-nestjs' },
+  { name: 'Coding katas', repo: 'Katas' },
+];
+
+const MainContent: React.FC = () => (
+  <main>
+    <section className="intro" aria-labelledby="name">
+      <div>
+        <h1 id="name">Hi, I’m <em>David.</em></h1>
+        <p className="role">Senior Software Engineer</p>
+        <p className="bio">
+          I build backend services with Java and Spring Boot, automate cloud
+          deployments with Terraform and Ansible, and create web apps with React.
+        </p>
+        <div className="actions">
+          <a className="button primary" href="#projects">
+            View projects <FontAwesomeIcon icon={faArrowDown} />
+          </a>
+          <a className="button" href={github}>
+            GitHub <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
+          </a>
+        </div>
       </div>
-    </main>
-  );
-};
+      <img src={import.meta.env.BASE_URL + 'workspace.webp'} alt="" width="1200" height="800" />
+    </section>
+
+    <section id="skills" aria-labelledby="skills-title">
+      <h2 id="skills-title">Skills</h2>
+      <div className="skills-grid">
+        {skills.map(({ title, icon, items }) => (
+          <div className="skill" key={title}>
+            <FontAwesomeIcon icon={icon} />
+            <h3>{title}</h3>
+            <ul>
+              {items.map(item => <li key={item}>{item}</li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Projects</h2>
+      <ul className="projects">
+        {projects.map(({ name, repo }) => (
+          <li key={repo}>
+            <a href={github + '/' + repo}>
+              {name}
+              <span>GitHub <FontAwesomeIcon icon={faArrowUpRightFromSquare} /></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </main>
+);
 
 export default MainContent;
